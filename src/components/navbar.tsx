@@ -1,14 +1,16 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import { Languages, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { navItems, profile } from "@/lib/portfolio";
+import { profile } from "@/lib/portfolio";
+import { useSitePreferences } from "@/components/site-preferences";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { copy, language, setLanguage } = useSitePreferences();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -22,8 +24,8 @@ export function Navbar() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 border-b transition duration-300",
         scrolled
-          ? "border-glass-border/90 bg-background/78 shadow-[0_18px_48px_rgba(2,6,23,0.28)] backdrop-blur-xl"
-          : "border-transparent bg-background/20 backdrop-blur-sm",
+          ? "border-glass-border/90 bg-background/95 shadow-[0_12px_32px_rgba(2,6,23,0.24)]"
+          : "border-transparent bg-background/88",
       )}
     >
       <nav className="section-shell flex h-[4.5rem] items-center justify-between gap-4 md:h-20">
@@ -35,7 +37,7 @@ export function Navbar() {
         </a>
 
         <div className="hidden items-center gap-1 lg:flex">
-          {navItems.map((item) => (
+          {copy.navItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
@@ -47,11 +49,16 @@ export function Navbar() {
         </div>
 
         <div className="hidden items-center gap-2 lg:flex">
-          <Button href="#contact" className="px-4 xl:px-5">Contact Me</Button>
+          <PreferenceControls
+            language={language}
+            languageLabel={copy.controls.languageLabel}
+            setLanguage={setLanguage}
+          />
+          <Button href="#contact" className="px-4 xl:px-5">{copy.controls.contact}</Button>
         </div>
 
         <button
-          className="focus-ring inline-flex h-11 w-11 items-center justify-center rounded-lg border border-glass-border bg-surface/75 text-slate-100 shadow-[0_12px_34px_rgba(2,6,23,0.24)] backdrop-blur-xl lg:hidden"
+          className="focus-ring inline-flex h-11 w-11 items-center justify-center rounded-lg border border-glass-border bg-surface/85 text-slate-100 shadow-[0_10px_28px_rgba(2,6,23,0.22)] lg:hidden"
           type="button"
           aria-label={open ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={open}
@@ -67,8 +74,8 @@ export function Navbar() {
           open ? "max-h-[560px] pb-5 opacity-100" : "max-h-0 opacity-0",
         )}
       >
-        <div className="rounded-xl border border-glass-border bg-background/92 p-2 shadow-2xl backdrop-blur-2xl">
-          {navItems.map((item) => (
+        <div className="rounded-xl border border-glass-border bg-background/96 p-2 shadow-2xl">
+          {copy.navItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
@@ -78,13 +85,61 @@ export function Navbar() {
               {item.label}
             </a>
           ))}
-          <div className="mt-2 border-t border-glass-border pt-2">
+          <div className="mt-2 grid gap-2 border-t border-glass-border pt-2">
+            <PreferenceControls
+              language={language}
+              languageLabel={copy.controls.languageLabel}
+              setLanguage={setLanguage}
+              compact
+            />
             <Button href="#contact" className="w-full px-3" onClick={() => setOpen(false)}>
-              Contact Me
+              {copy.controls.contact}
             </Button>
           </div>
         </div>
       </div>
     </header>
+  );
+}
+
+type PreferenceControlsProps = {
+  language: "en" | "in";
+  languageLabel: string;
+  setLanguage: (language: "en" | "in") => void;
+  compact?: boolean;
+};
+
+function PreferenceControls({ language, languageLabel, setLanguage, compact = false }: PreferenceControlsProps) {
+  return (
+    <div
+      className={cn(
+        "inline-flex items-center rounded-full border border-glass-border bg-surface/75 p-1 shadow-[inset_0_1px_0_rgba(248,250,252,0.05),0_12px_28px_rgba(2,6,23,0.2)]",
+        compact && "w-full justify-between",
+      )}
+      aria-label={languageLabel}
+    >
+      <span className="hidden items-center gap-1.5 px-2.5 text-xs font-semibold text-muted-copy sm:inline-flex">
+        <Languages size={14} aria-hidden="true" />
+        {languageLabel}
+      </span>
+      <span className="grid w-full grid-cols-2 gap-1 sm:w-auto">
+        {(["en", "in"] as const).map((item) => (
+          <button
+            key={item}
+            type="button"
+            className={cn(
+              "focus-ring h-8 rounded-full px-3 text-xs font-black uppercase tracking-[0.08em] transition duration-200",
+              language === item
+                ? "bg-gradient-to-r from-primary to-accent text-white shadow-[0_8px_22px_rgba(59,130,246,0.28)]"
+                : "text-muted-copy hover:bg-background/70 hover:text-[var(--text)]",
+            )}
+            onClick={() => setLanguage(item)}
+            aria-pressed={language === item}
+          >
+            {item.toUpperCase()}
+          </button>
+        ))}
+      </span>
+    </div>
   );
 }

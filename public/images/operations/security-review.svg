@@ -1,0 +1,24 @@
+<svg width="1200" height="750" viewBox="0 0 1200 750" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="750" fill="#0B0F19"/>
+  <rect width="1200" height="750" fill="url(#g)"/>
+  <path d="M600 112L888 214V386C888 520 772 626 600 670C428 626 312 520 312 386V214L600 112Z" fill="#121826" stroke="#1E293B" stroke-width="5"/>
+  <path d="M600 190L790 258V386C790 480 713 558 600 596C487 558 410 480 410 386V258L600 190Z" fill="#0B0F19"/>
+  <path d="M518 380L570 432L690 312" stroke="url(#check)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="122" y="176" width="226" height="44" rx="16" fill="#3B82F6" opacity=".28"/>
+  <rect x="122" y="252" width="176" height="28" rx="14" fill="#94A3B8" opacity=".28"/>
+  <rect x="122" y="306" width="214" height="28" rx="14" fill="#94A3B8" opacity=".2"/>
+  <rect x="852" y="466" width="226" height="44" rx="16" fill="#8B5CF6" opacity=".3"/>
+  <rect x="902" y="542" width="176" height="28" rx="14" fill="#94A3B8" opacity=".28"/>
+  <text x="122" y="632" fill="#F8FAFC" font-family="Arial, sans-serif" font-size="32" font-weight="700">Security and System Review</text>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1200" y2="750" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22D3EE" stop-opacity=".14"/>
+      <stop offset=".5" stop-color="#0B0F19"/>
+      <stop offset="1" stop-color="#8B5CF6" stop-opacity=".18"/>
+    </linearGradient>
+    <linearGradient id="check" x1="518" y1="312" x2="690" y2="432" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#10B981"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+  </defs>
+</svg>

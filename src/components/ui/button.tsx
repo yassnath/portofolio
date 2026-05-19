@@ -9,9 +9,9 @@ const variants = {
   primary:
     "bg-[linear-gradient(135deg,#3B82F6_0%,#8B5CF6_100%)] text-white shadow-[0_14px_44px_rgba(59,130,246,0.26)] hover:shadow-[0_18px_54px_rgba(34,211,238,0.22)]",
   secondary:
-    "border border-glass-border bg-surface/68 text-slate-100 hover:border-secondary/70 hover:bg-surface",
+    "border border-glass-border bg-surface/80 text-[var(--text)] hover:border-secondary/70 hover:bg-surface",
   ghost:
-    "text-slate-300 hover:bg-surface/80 hover:text-slate-50",
+    "text-muted-copy hover:bg-surface/80 hover:text-[var(--text)]",
 };
 
 export function Button({ className, variant = "primary", children, ...props }: ButtonProps) {

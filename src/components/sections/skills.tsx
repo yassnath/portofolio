@@ -3,26 +3,29 @@
 import { AnimatedSection } from "@/components/animated-section";
 import { RevealArticle } from "@/components/reveal-article";
 import { SectionHeading } from "@/components/section-heading";
-import { skills } from "@/lib/portfolio";
+import { useSitePreferences } from "@/components/site-preferences";
 
 export function SkillsSection() {
+  const { copy } = useSitePreferences();
+  const { skillsSection, skills } = copy;
+
   return (
     <AnimatedSection id="skills">
       <div className="section-shell">
         <SectionHeading
-          eyebrow="Skills"
-          title="A practical stack for building products that survive real workflows."
-          description="Skillset ini berfokus pada web app, mobile app, REST API, database, deployment workflow, authentication, RBAC, dan dashboard operasional yang bisa dipakai berulang oleh tim."
+          eyebrow={skillsSection.eyebrow}
+          title={skillsSection.title}
+          description={skillsSection.description}
         />
 
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-2 2xl:grid-cols-4">
           {skills.map((group, index) => {
             const Icon = group.icon;
             return (
               <RevealArticle
                 key={group.title}
                 delay={index * 0.05}
-                className="glass-card group relative overflow-hidden rounded-2xl p-6 transition hover:-translate-y-1 hover:border-secondary/60"
+                className="glass-card group relative overflow-hidden rounded-2xl p-5 transition hover:-translate-y-0.5 hover:border-secondary/60"
               >
                 <div className="gradient-rail absolute inset-x-0 top-0 h-1 opacity-0 transition group-hover:opacity-100" aria-hidden="true" />
                 <div className="mb-5 flex items-center gap-3">

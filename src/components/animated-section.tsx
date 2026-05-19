@@ -16,10 +16,10 @@ export function AnimatedSection({ id, className, delay = 0, children }: Animated
   return (
     <motion.section
       id={id}
-      initial={reduceMotion ? false : { opacity: 0, y: 26 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 18 }}
       whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.18, margin: "0px 0px -96px 0px" }}
-      transition={{ duration: 0.64, delay, ease: [0.16, 1, 0.3, 1] }}
+      viewport={{ once: true, amount: 0.16, margin: "0px 0px -80px 0px" }}
+      transition={{ duration: 0.5, delay, ease: [0.16, 1, 0.3, 1] }}
       className={cn("scroll-reveal scroll-mt-28 py-16 sm:py-20", className)}
     >
       {children}

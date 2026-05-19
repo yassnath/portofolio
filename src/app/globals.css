@@ -17,15 +17,15 @@
 
 @theme {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --color-background: #0b0f19;
-  --color-surface: #121826;
-  --color-surface-2: #121826;
-  --color-primary: #3b82f6;
-  --color-secondary: #22d3ee;
-  --color-accent: #8b5cf6;
-  --color-muted-copy: #94a3b8;
-  --color-glass-border: #1e293b;
-  --color-success: #10b981;
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-muted-copy: var(--muted);
+  --color-glass-border: var(--border);
+  --color-success: var(--success);
 }
 
 * {
@@ -57,7 +57,7 @@ body {
   min-height: 100vh;
   margin: 0;
   overflow-x: hidden;
-  background: #0b0f19;
+  background: var(--background);
   color: var(--text);
   font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
@@ -137,12 +137,12 @@ a {
 
 .premium-border {
   position: relative;
+  contain: paint;
   border: 1px solid rgba(30, 41, 59, 0.92);
   background:
-    linear-gradient(145deg, rgba(18, 24, 38, 0.94), rgba(11, 15, 25, 0.82)),
-    linear-gradient(135deg, rgba(59, 130, 246, 0.13), rgba(139, 92, 246, 0.1));
-  box-shadow: 0 24px 80px rgba(2, 6, 23, 0.44), 0 0 42px rgba(59, 130, 246, 0.09);
-  backdrop-filter: blur(14px);
+    linear-gradient(145deg, color-mix(in srgb, var(--surface) 96%, transparent), color-mix(in srgb, var(--background) 90%, transparent)),
+    linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.08));
+  box-shadow: 0 18px 44px rgba(2, 6, 23, 0.34);
 }
 
 .premium-border::before {
@@ -190,10 +190,10 @@ a {
 }
 
 .glass-card {
+  contain: paint;
   border: 1px solid rgba(30, 41, 59, 0.88);
-  background: linear-gradient(145deg, rgba(18, 24, 38, 0.84), rgba(11, 15, 25, 0.74));
-  box-shadow: inset 0 1px 0 rgba(248, 250, 252, 0.04), 0 18px 60px rgba(2, 6, 23, 0.26);
-  backdrop-filter: blur(12px);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--surface) 94%, transparent), color-mix(in srgb, var(--background) 88%, transparent));
+  box-shadow: inset 0 1px 0 rgba(248, 250, 252, 0.04), 0 12px 32px rgba(2, 6, 23, 0.2);
 }
 
 .space-background {
@@ -203,191 +203,44 @@ a {
   overflow: hidden;
   pointer-events: none;
   background:
-    linear-gradient(132deg, rgba(59, 130, 246, 0.14) 0%, transparent 31%),
-    linear-gradient(238deg, rgba(139, 92, 246, 0.16) 0%, transparent 36%),
-    linear-gradient(180deg, #0b0f19 0%, #080b14 52%, #050713 100%);
+    radial-gradient(circle at 18% 18%, rgba(59, 130, 246, 0.18), transparent 28%),
+    radial-gradient(circle at 82% 12%, rgba(139, 92, 246, 0.16), transparent 26%),
+    linear-gradient(180deg, #0b0f19 0%, #080b14 56%, #050713 100%);
 }
 
 .space-nebula,
-.starfield,
-.cosmic-dust,
-.shooting-stars {
+.starfield {
   position: absolute;
-  inset: -18%;
+  inset: 0;
 }
 
 .space-nebula {
   background:
-    linear-gradient(112deg, transparent 0 18%, rgba(59, 130, 246, 0.18) 30%, transparent 45%),
-    linear-gradient(252deg, transparent 0 24%, rgba(34, 211, 238, 0.1) 38%, transparent 58%),
-    linear-gradient(18deg, transparent 0 42%, rgba(139, 92, 246, 0.12) 58%, transparent 76%);
-  filter: blur(18px);
-  opacity: 0.9;
-  animation: nebula-shift 24s ease-in-out infinite alternate;
+    radial-gradient(ellipse at 24% 30%, rgba(34, 211, 238, 0.08), transparent 34%),
+    radial-gradient(ellipse at 74% 52%, rgba(139, 92, 246, 0.08), transparent 32%);
+  opacity: 0.82;
 }
 
 .starfield {
   background-repeat: repeat;
-  transform: translate3d(0, 0, 0);
-  will-change: transform;
 }
 
 .starfield-one {
-  opacity: 0.92;
+  opacity: 0.78;
   background-image:
-    radial-gradient(circle at 12% 22%, rgba(248, 250, 252, 0.9) 0 1px, transparent 1.3px),
-    radial-gradient(circle at 42% 78%, rgba(34, 211, 238, 0.78) 0 1px, transparent 1.35px),
-    radial-gradient(circle at 84% 34%, rgba(248, 250, 252, 0.8) 0 1px, transparent 1.25px);
-  background-size: 180px 180px;
-  animation: star-drift-one 78s linear infinite;
+    radial-gradient(circle at 12% 22%, rgba(248, 250, 252, 0.86) 0 1px, transparent 1.35px),
+    radial-gradient(circle at 42% 78%, rgba(34, 211, 238, 0.72) 0 1px, transparent 1.35px),
+    radial-gradient(circle at 84% 34%, rgba(248, 250, 252, 0.7) 0 1px, transparent 1.3px);
+  background-size: 190px 190px;
 }
 
 .starfield-two {
-  opacity: 0.62;
+  opacity: 0.38;
   background-image:
-    radial-gradient(circle at 18% 68%, rgba(147, 197, 253, 0.72) 0 1px, transparent 1.25px),
-    radial-gradient(circle at 58% 18%, rgba(248, 250, 252, 0.84) 0 1.1px, transparent 1.45px),
-    radial-gradient(circle at 78% 82%, rgba(167, 139, 250, 0.72) 0 1px, transparent 1.35px);
-  background-size: 260px 260px;
-  animation: star-drift-two 112s linear infinite;
-}
-
-.starfield-three {
-  opacity: 0.42;
-  background-image:
-    radial-gradient(circle at 32% 28%, rgba(248, 250, 252, 0.92) 0 1.4px, transparent 1.8px),
-    radial-gradient(circle at 72% 62%, rgba(34, 211, 238, 0.78) 0 1.2px, transparent 1.65px);
-  background-size: 360px 360px;
-  animation: star-drift-three 150s linear infinite;
-}
-
-.cosmic-dust {
-  background:
-    linear-gradient(116deg, transparent 12%, rgba(59, 130, 246, 0.07) 28%, transparent 48%),
-    linear-gradient(68deg, transparent 44%, rgba(139, 92, 246, 0.08) 58%, transparent 72%);
-  opacity: 0.8;
-  animation: dust-glow 18s ease-in-out infinite alternate;
-}
-
-.shooting-stars span {
-  position: absolute;
-  top: var(--star-top);
-  left: var(--star-left);
-  width: var(--star-width);
-  height: 1px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, transparent, rgba(248, 250, 252, 0.92), rgba(34, 211, 238, 0.42), transparent);
-  box-shadow: 0 0 18px rgba(34, 211, 238, 0.38);
-  opacity: 0;
-  transform: rotate(-24deg);
-  animation: shooting-star var(--star-duration) linear infinite;
-  animation-delay: var(--star-delay);
-}
-
-.shooting-stars span:nth-child(1) {
-  --star-top: 10%;
-  --star-left: -12%;
-  --star-width: 150px;
-  --star-duration: 8s;
-  --star-delay: 0s;
-}
-
-.shooting-stars span:nth-child(2) {
-  --star-top: 24%;
-  --star-left: 8%;
-  --star-width: 110px;
-  --star-duration: 11s;
-  --star-delay: 3.8s;
-}
-
-.shooting-stars span:nth-child(3) {
-  --star-top: 45%;
-  --star-left: -18%;
-  --star-width: 170px;
-  --star-duration: 10s;
-  --star-delay: 6.4s;
-}
-
-.shooting-stars span:nth-child(4) {
-  --star-top: 64%;
-  --star-left: 12%;
-  --star-width: 120px;
-  --star-duration: 13s;
-  --star-delay: 9.2s;
-}
-
-.shooting-stars span:nth-child(5) {
-  --star-top: 78%;
-  --star-left: -10%;
-  --star-width: 140px;
-  --star-duration: 12s;
-  --star-delay: 12.5s;
-}
-
-.shooting-stars span:nth-child(6) {
-  --star-top: 33%;
-  --star-left: 58%;
-  --star-width: 100px;
-  --star-duration: 14s;
-  --star-delay: 15.6s;
-}
-
-@keyframes nebula-shift {
-  from {
-    transform: translate3d(-2%, -1%, 0) scale(1);
-  }
-
-  to {
-    transform: translate3d(2%, 1%, 0) scale(1.04);
-  }
-}
-
-@keyframes star-drift-one {
-  to {
-    transform: translate3d(-180px, 180px, 0);
-  }
-}
-
-@keyframes star-drift-two {
-  to {
-    transform: translate3d(260px, 260px, 0);
-  }
-}
-
-@keyframes star-drift-three {
-  to {
-    transform: translate3d(-360px, 360px, 0);
-  }
-}
-
-@keyframes dust-glow {
-  from {
-    opacity: 0.45;
-    transform: translate3d(-1%, 0, 0);
-  }
-
-  to {
-    opacity: 0.88;
-    transform: translate3d(1%, -1%, 0);
-  }
-}
-
-@keyframes shooting-star {
-  0%,
-  68%,
-  100% {
-    opacity: 0;
-    transform: translate3d(0, 0, 0) rotate(-24deg) scaleX(0.35);
-  }
-
-  8% {
-    opacity: 1;
-  }
-
-  18% {
-    opacity: 0;
-    transform: translate3d(76vw, 30vh, 0) rotate(-24deg) scaleX(1);
-  }
+    radial-gradient(circle at 18% 68%, rgba(147, 197, 253, 0.72) 0 1px, transparent 1.3px),
+    radial-gradient(circle at 58% 18%, rgba(248, 250, 252, 0.78) 0 1px, transparent 1.45px),
+    radial-gradient(circle at 78% 82%, rgba(167, 139, 250, 0.7) 0 1px, transparent 1.35px);
+  background-size: 320px 320px;
 }
 
 .gradient-rail {
@@ -453,20 +306,14 @@ a {
 .reveal-card {
   opacity: 1;
   transform: none;
-  will-change: opacity, transform;
+  backface-visibility: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .space-nebula,
-  .starfield,
-  .cosmic-dust,
-  .shooting-stars span {
+  .starfield {
     animation: none !important;
     transform: none !important;
-  }
-
-  .shooting-stars {
-    display: none;
   }
 
   .motion-fade-up,

@@ -4,16 +4,19 @@ import { CalendarDays } from "lucide-react";
 import { AnimatedSection } from "@/components/animated-section";
 import { RevealArticle } from "@/components/reveal-article";
 import { SectionHeading } from "@/components/section-heading";
-import { experiences } from "@/lib/portfolio";
+import { useSitePreferences } from "@/components/site-preferences";
 
 export function ExperienceSection() {
+  const { copy } = useSitePreferences();
+  const { experienceSection, experiences } = copy;
+
   return (
     <AnimatedSection id="experience">
       <div className="section-shell">
         <SectionHeading
-          eyebrow="Experience"
-          title="Experience shaped by software delivery and live operational responsibility."
-          description="Timeline ini menunjukkan pengalaman teknis dan non-teknis yang membentuk cara kerja Andreas: cepat memahami proses, rapi mengeksekusi, dan bertanggung jawab pada hasil akhir."
+          eyebrow={experienceSection.eyebrow}
+          title={experienceSection.title}
+          description={experienceSection.description}
         />
 
         <div className="relative">

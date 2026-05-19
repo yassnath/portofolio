@@ -4,16 +4,19 @@ import { BadgeCheck } from "lucide-react";
 import { AnimatedSection } from "@/components/animated-section";
 import { RevealArticle } from "@/components/reveal-article";
 import { SectionHeading } from "@/components/section-heading";
-import { certifications, education } from "@/lib/portfolio";
+import { useSitePreferences } from "@/components/site-preferences";
 
 export function CertificationsSection() {
+  const { copy } = useSitePreferences();
+  const { certificationsSection, certifications, education } = copy;
+
   return (
     <AnimatedSection id="certifications">
       <div className="section-shell">
         <SectionHeading
-          eyebrow="Certifications & Education"
-          title="Formal foundation with continuous technical learning."
-          description="Kombinasi pendidikan Sistem Informasi dan sertifikasi mendukung fokus Andreas pada software engineering, security awareness, AI fundamentals, dan developer workflow."
+          eyebrow={certificationsSection.eyebrow}
+          title={certificationsSection.title}
+          description={certificationsSection.description}
         />
 
         <div className="grid gap-5 xl:grid-cols-[1fr_0.78fr]">
@@ -43,16 +46,16 @@ export function CertificationsSection() {
             delay={0.08}
             className="premium-border rounded-2xl p-7 xl:sticky xl:top-28 xl:self-start"
           >
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">Education</p>
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">{education.eyebrow}</p>
             <h3 className="mt-3 text-2xl font-bold text-slate-50">{education.institution}</h3>
             <p className="mt-3 text-lg text-slate-200">{education.degree}</p>
             <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-1">
               <div className="rounded-xl border border-glass-border bg-background/58 p-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">Period</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">{education.periodLabel}</p>
                 <p className="mt-2 text-lg font-bold text-slate-50">{education.period}</p>
               </div>
               <div className="rounded-xl border border-glass-border bg-background/58 p-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">IPK</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">{education.gpaLabel}</p>
                 <p className="mt-2 text-lg font-bold text-primary">{education.gpa}</p>
               </div>
             </div>
