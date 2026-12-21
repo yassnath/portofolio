@@ -1,4 +1,5 @@
 import { Footer } from "@/components/footer";
+import { BackToTop } from "@/components/layout/back-to-top";
 import { Navbar } from "@/components/navbar";
 import { AboutSection } from "@/components/sections/about";
 import { CertificationsSection } from "@/components/sections/certifications";
@@ -15,7 +16,7 @@ export default function Home() {
     <>
       <SpaceBackground />
       <Navbar />
-      <main>
+      <main id="main-content">
         <HeroSection />
         <AboutSection />
         <ProjectsSection />
@@ -26,6 +27,7 @@ export default function Home() {
         <ContactSection />
       </main>
       <Footer />
+      <BackToTop />
     </>
   );
 }

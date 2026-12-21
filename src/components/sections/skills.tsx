@@ -1,9 +1,10 @@
 "use client";
 
-import { AnimatedSection } from "@/components/animated-section";
-import { RevealArticle } from "@/components/reveal-article";
+import { AnimatedSection, RevealArticle } from "@/components/motion";
 import { SectionHeading } from "@/components/section-heading";
 import { useSitePreferences } from "@/components/site-preferences";
+import { getIconTone } from "@/lib/icon-tones";
+import { cn } from "@/lib/utils";
 
 export function SkillsSection() {
   const { copy } = useSitePreferences();
@@ -18,7 +19,7 @@ export function SkillsSection() {
           description={skillsSection.description}
         />
 
-        <div className="grid gap-4 md:grid-cols-2 2xl:grid-cols-4">
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {skills.map((group, index) => {
             const Icon = group.icon;
             return (
@@ -29,7 +30,7 @@ export function SkillsSection() {
               >
                 <div className="gradient-rail absolute inset-x-0 top-0 h-1 opacity-0 transition group-hover:opacity-100" aria-hidden="true" />
                 <div className="mb-5 flex items-center gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary/12 text-secondary">
+                  <div className={cn("flex h-11 w-11 items-center justify-center rounded-lg border", getIconTone(index))}>
                     <Icon size={21} aria-hidden="true" />
                   </div>
                   <h3 className="text-lg font-bold text-slate-50">{group.title}</h3>

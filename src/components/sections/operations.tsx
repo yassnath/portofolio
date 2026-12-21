@@ -1,17 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import { AnimatedSection } from "@/components/animated-section";
-import { RevealArticle } from "@/components/reveal-article";
+import { AnimatedSection, RevealArticle } from "@/components/motion";
 import { SectionHeading } from "@/components/section-heading";
 import { useSitePreferences } from "@/components/site-preferences";
+import { getIconTone } from "@/lib/icon-tones";
+import { cn } from "@/lib/utils";
 
 export function OperationsSection() {
   const { copy } = useSitePreferences();
   const { operationsSection, operationsDocs } = copy;
 
   return (
-    <AnimatedSection id="operations" className="py-14 sm:py-18">
+    <AnimatedSection id="operations">
       <div className="section-shell">
         <SectionHeading
           eyebrow={operationsSection.eyebrow}
@@ -35,7 +36,7 @@ export function OperationsSection() {
                       sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-background/88 via-background/16 to-transparent" aria-hidden="true" />
-                    <div className="absolute left-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-background/72 text-secondary shadow-[0_12px_30px_rgba(2,6,23,0.35)]">
+                    <div className={cn("absolute left-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border backdrop-blur-sm shadow-[0_12px_30px_rgba(2,6,23,0.35)]", getIconTone(index))}>
                       <Icon size={18} aria-hidden="true" />
                     </div>
                     <p className="absolute inset-x-4 bottom-4 text-sm font-semibold leading-5 text-slate-100">{item.context}</p>

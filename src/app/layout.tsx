@@ -1,35 +1,43 @@
 import type { Metadata, Viewport } from "next";
+import { Inter } from "next/font/google";
 import { SitePreferencesProvider } from "@/components/site-preferences";
+import { profile } from "@/data";
 import "./globals.css";
 
-const siteUrl = "https://andreas-nath.vercel.app";
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const siteUrl = profile.siteUrl;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Andreas Natanael Irawan | Software, Digital Operations & Production Portfolio",
+    default: "Andreas Natanael Irawan | Full-Stack, Mobile & Software Engineer",
     template: "%s | Andreas Natanael Irawan",
   },
   description:
-    "Portfolio of Andreas Natanael Irawan, an Information Systems graduate from Malang with experience in software development, mobile apps, digital operations, website administration, cybersecurity, content, and live multimedia production.",
+    "Portfolio of Andreas Natanael Irawan, an Information Systems graduate (GPA 3.86) building production web and mobile systems with Next.js, Laravel, C#, Flutter, Kotlin, PostgreSQL, and SQL Server.",
   keywords: [
     "Andreas Natanael Irawan",
-    "Fullstack Developer",
+    "Full-Stack Developer",
     "Mobile Developer",
-    "Software Developer",
+    "Software Engineer",
     "Next.js Developer",
     "Laravel Developer",
     "Flutter Developer",
+    "Kotlin Android Developer",
+    "C# Developer",
     "Malang Indonesia",
-    "ERP System",
-    "POS System",
-    "Digital Operations",
-    "Website Administrator",
-    "Live Streaming",
-    "Multimedia Production",
+    "REST API",
+    "RBAC",
+    "PostgreSQL",
+    "SQL Server",
   ],
-  authors: [{ name: "Andreas Natanael Irawan", url: siteUrl }],
-  creator: "Andreas Natanael Irawan",
+  authors: [{ name: profile.name, url: siteUrl }],
+  creator: profile.name,
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",
@@ -39,25 +47,16 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: siteUrl,
-    title: "Andreas Natanael Irawan | Software, Digital Operations & Production Portfolio",
+    title: "Andreas Natanael Irawan | Full-Stack, Mobile & Software Engineer",
     description:
-      "Information Systems graduate with a hybrid background in full-stack development, mobile applications, digital operations, website administration, cybersecurity, content, and live production.",
-    siteName: "Andreas Nath Portfolio",
-    images: [
-      {
-        url: "/og-image.svg",
-        width: 1200,
-        height: 630,
-        alt: "Andreas Natanael Irawan software digital operations and production portfolio",
-      },
-    ],
+      "Information Systems graduate (GPA 3.86) building production web and mobile systems with Next.js, Laravel, C#, Flutter, and Kotlin.",
+    siteName: "Andreas Natanael Portfolio",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Andreas Natanael Irawan | Software, Digital Operations & Production Portfolio",
+    title: "Andreas Natanael Irawan | Full-Stack, Mobile & Software Engineer",
     description:
-      "Information Systems graduate combining software development, digital operations, website administration, cybersecurity, content, and multimedia production experience.",
-    images: ["/og-image.svg"],
+      "Information Systems graduate (GPA 3.86) building production web and mobile systems with Next.js, Laravel, C#, Flutter, and Kotlin.",
   },
   alternates: {
     canonical: siteUrl,
@@ -71,10 +70,39 @@ export const viewport: Viewport = {
   themeColor: "#0B0F19",
 };
 
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  url: siteUrl,
+  email: profile.email,
+  jobTitle: "Full-Stack & Mobile Software Engineer",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Malang",
+    addressCountry: "ID",
+  },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "University of Merdeka Malang",
+  },
+  sameAs: [profile.linkedin, profile.github],
+};
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-theme="dark">
+    <html lang="en" data-theme="dark" className={inter.variable}>
       <body>
+        <a
+          href="#main-content"
+          className="focus-ring sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white"
+        >
+          Skip to main content
+        </a>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <SitePreferencesProvider>{children}</SitePreferencesProvider>
       </body>
     </html>

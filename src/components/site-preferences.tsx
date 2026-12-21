@@ -1,7 +1,7 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useState, type PropsWithChildren } from "react";
-import { portfolioCopy, type Language, type PortfolioCopy } from "@/lib/portfolio";
+import { createContext, useCallback, useContext, useEffect, useMemo, useSyncExternalStore, type PropsWithChildren } from "react";
+import { portfolioCopy, type Language, type PortfolioCopy } from "@/data";
 
 type SitePreferencesContextValue = {
   language: Language;
@@ -9,27 +9,40 @@ type SitePreferencesContextValue = {
   setLanguage: (language: Language) => void;
 };
 
+const STORAGE_KEY = "portfolio-language";
+const LANGUAGE_EVENT = "portfolio-language-change";
+
 const SitePreferencesContext = createContext<SitePreferencesContextValue | null>(null);
 
+function subscribe(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener(LANGUAGE_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(LANGUAGE_EVENT, callback);
+  };
+}
+
+function getSnapshot(): Language {
+  const stored = window.localStorage.getItem(STORAGE_KEY);
+  return stored === "in" ? "in" : "en";
+}
+
+function getServerSnapshot(): Language {
+  return "en";
+}
+
 export function SitePreferencesProvider({ children }: PropsWithChildren) {
-  const [language, setLanguage] = useState<Language>("en");
+  const language = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
-  useEffect(() => {
-    const frame = window.requestAnimationFrame(() => {
-      const storedLanguage = window.localStorage.getItem("portfolio-language");
-
-      if (storedLanguage === "en" || storedLanguage === "in") {
-        setLanguage(storedLanguage);
-      }
-    });
-
-    return () => window.cancelAnimationFrame(frame);
+  const setLanguage = useCallback((nextLanguage: Language) => {
+    window.localStorage.setItem(STORAGE_KEY, nextLanguage);
+    window.dispatchEvent(new Event(LANGUAGE_EVENT));
   }, []);
 
   useEffect(() => {
     document.documentElement.dataset.theme = "dark";
     document.documentElement.lang = language === "in" ? "id" : "en";
-    window.localStorage.setItem("portfolio-language", language);
   }, [language]);
 
   const value = useMemo<SitePreferencesContextValue>(
@@ -38,7 +51,7 @@ export function SitePreferencesProvider({ children }: PropsWithChildren) {
       copy: portfolioCopy[language],
       setLanguage,
     }),
-    [language],
+    [language, setLanguage],
   );
 
   return <SitePreferencesContext.Provider value={value}>{children}</SitePreferencesContext.Provider>;

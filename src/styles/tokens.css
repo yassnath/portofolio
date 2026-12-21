@@ -1,0 +1,26 @@
+:root {
+  color-scheme: dark;
+  --background: #0b0f19;
+  --surface: #121826;
+  --surface-2: #121826;
+  --primary: #3b82f6;
+  --secondary: #22d3ee;
+  --accent: #8b5cf6;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --border: #1e293b;
+  --success: #10b981;
+}
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-muted-copy: var(--muted);
+  --color-glass-border: var(--border);
+  --color-success: var(--success);
+}
