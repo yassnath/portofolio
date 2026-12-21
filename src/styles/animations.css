@@ -41,6 +41,22 @@
   animation-delay: var(--delay, 0ms);
 }
 
+@keyframes tech-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.tech-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: tech-marquee 20s linear infinite;
+}
+
 .scroll-reveal,
 .reveal-card {
   backface-visibility: hidden;
@@ -48,6 +64,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .tech-marquee-track {
+    animation: none !important;
+  }
   html {
     scroll-behavior: auto;
   }

@@ -1,17 +1,34 @@
 "use client";
 
 import Image from "next/image";
-import type { CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import { CountUp } from "@/components/motion";
+import { TechIcon } from "@/components/sections/skills/tech-icon";
 import { profile, type PortfolioCopy } from "@/data";
-import { getIconTone } from "@/lib/icon-tones";
 import { cn } from "@/lib/utils";
 
 type HeroSnapshotProps = {
   hero: PortfolioCopy["hero"];
 };
 
+const heroTechIcons = [
+  "Next.js (App Router)",
+  "Laravel",
+  "C#",
+  "Flutter",
+  "Kotlin (Android)",
+  "Jetpack Compose",
+  "PostgreSQL",
+  "SQL Server",
+  "Supabase",
+  "Docker",
+  "Git",
+  "RBAC",
+] as const;
+
 export function HeroSnapshot({ hero }: HeroSnapshotProps) {
+  const [selectedTech, setSelectedTech] = useState<string | null>(null);
+
   return (
     <div
       className="motion-fade-up relative w-full lg:justify-self-end"
@@ -60,24 +77,48 @@ export function HeroSnapshot({ hero }: HeroSnapshotProps) {
           ))}
         </div>
 
-        <div className="mt-3 grid grid-cols-2 gap-2 sm:mt-3.5">
-          {hero.highlights.map((item, index) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.label}
-                className="flex items-start gap-2 rounded-xl border border-glass-border bg-surface/45 p-2 transition hover:border-secondary/40 sm:gap-2.5 sm:p-3"
-              >
-                <div className={cn("flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border sm:h-9 sm:w-9", getIconTone(index))}>
-                  <Icon size={14} className="sm:h-[18px] sm:w-[18px]" aria-hidden="true" />
-                </div>
-                <div className="min-w-0">
-                  <p className="truncate text-[0.7rem] font-semibold text-slate-100 sm:text-sm">{item.label}</p>
-                  <p className="mt-0.5 text-[0.64rem] leading-snug text-muted-copy sm:text-xs">{item.value}</p>
-                </div>
-              </div>
-            );
-          })}
+        <div
+          className="relative mt-3 overflow-x-clip rounded-xl border border-glass-border bg-surface/45 py-2.5 sm:mt-3.5"
+          style={{
+            maskImage: "linear-gradient(90deg, transparent, black 8%, black 92%, transparent)",
+            WebkitMaskImage: "linear-gradient(90deg, transparent, black 8%, black 92%, transparent)",
+          }}
+          aria-label="Core technical stack"
+        >
+          <div className="tech-marquee-track gap-2.5 px-2.5">
+            {[...heroTechIcons, ...heroTechIcons].map((name, index) => {
+              const isSelected = selectedTech === name;
+              return (
+                <button
+                  key={`${name}-${index}`}
+                  type="button"
+                  title={name}
+                  aria-label={name}
+                  aria-pressed={isSelected}
+                  onClick={() => setSelectedTech((prev) => (prev === name ? null : name))}
+                  className={cn(
+                    "focus-ring group/icon relative inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border bg-background/70 transition-all duration-150 hover:-translate-y-0.5 hover:border-secondary/60 hover:bg-surface-2",
+                    isSelected
+                      ? "border-secondary bg-primary/15 shadow-[0_0_16px_rgba(34,211,238,0.22)]"
+                      : "border-glass-border",
+                  )}
+                >
+                  <TechIcon name={name} />
+                  <span
+                    role="tooltip"
+                    className={cn(
+                      "pointer-events-none absolute -top-9 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded-md border border-glass-border bg-surface px-2 py-1 text-[0.7rem] font-semibold text-slate-50 shadow-lg transition-all duration-150",
+                      isSelected
+                        ? "translate-y-0 opacity-100"
+                        : "translate-y-1 opacity-0 group-hover/icon:translate-y-0 group-hover/icon:opacity-100 group-focus-visible/icon:translate-y-0 group-focus-visible/icon:opacity-100",
+                    )}
+                  >
+                    {name}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
     </div>

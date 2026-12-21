@@ -85,7 +85,7 @@ export const en = {
   experiences: [
     {
       company: "APP (Asia Pulp & Paper) Group - Malang, Indonesia",
-      role: "Full-Stack & Mobile Developer",
+      role: "IT Specialist - Software",
       period: "Full-time | June 25, 2026 - Present",
       description:
         "Develop and maintain full-stack web applications using HTML, CSS, JavaScript, and C#; engineer mobile applications using Flutter for operational requirements; administer and maintain Microsoft SQL Server databases.",
