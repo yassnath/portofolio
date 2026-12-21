@@ -2,6 +2,7 @@
 @import "../styles/tokens.css";
 @import "../styles/surfaces.css";
 @import "../styles/animations.css";
+@import "../styles/light-theme.css";
 
 * {
   box-sizing: border-box;

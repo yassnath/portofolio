@@ -12,12 +12,13 @@ Andreas combines full-stack web engineering (`Next.js`, `Laravel`, `C#`, `Prisma
 
 ## Key Features
 
-- **Recruiter-Focused Hero & Snapshot:** Animated `CountUp` metrics and clear engineering highlights above the fold.
-- **Scroll-Triggered Reveal & Motion:** Lightweight native `IntersectionObserver` scroll reveals, smooth `CountUp` statistics, and `prefers-reduced-motion` support.
+- **Executive Hero & Snapshot:** Animated `CountUp` metrics and compact `2×2` engineering highlights above the fold.
+- **Light & Dark Mode:** Instant theme switcher (circular toggle in navbar on both desktop and mobile) with zero-flash persistence via `localStorage`.
+- **NDA-Safe System Architecture Diagrams:** Clean 3-layer architecture flow diagrams (`Client → Backend/Logic → Data`) on all 5 project cards.
 - **Responsive Auto-Loop Project Carousel:** Shows 1 card on mobile with touch swipe, 2 on tablet, and 3 on desktop, plus keyboard (`ArrowLeft`/`ArrowRight`) and pause/play controls.
-- **Bilingual Support (`EN` / `IN`):** Instant language switching synced via `localStorage`.
-- **Collapsible Experience Timeline:** Keeps the initial view concise with a 1-click toggle to expand all 9 industry, freelance, and apprenticeship roles.
-- **Contact & Quick Actions:** One-click **Copy Email**, direct LinkedIn/GitHub links, and pre-filled email inquiry form.
+- **Bilingual Support (`EN` / `IN`):** Formal, persuasive English & Indonesian copy synced via `localStorage`.
+- **Mobile-First Ergonomics:** Justified mobile typography, compact `2×2` grids, collapsible experience timeline (top 3 roles initially, expandable to all 8), and scroll-triggered reveal.
+- **Contact & Quick Actions:** One-click **Copy Email**, direct Email/LinkedIn/GitHub links, and pre-filled email inquiry form.
 - **SEO & Performance:** Self-hosted `Inter` font, dynamic PNG Open Graph image (`/opengraph-image`), JSON-LD `Person` schema, `robots.txt`, `sitemap.xml`, and security headers.
 
 ## Project Experience
@@ -49,13 +50,9 @@ src/
 ├── components/     # Layout, motion, UI primitives, and page sections
 ├── data/           # Profile, projects, and EN/IN locale copy
 ├── hooks/          # Shared useInView and useReducedMotion hooks
-├── lib/            # Utilities and compatibility re-exports
+├── lib/            # Utilities and icon theme helpers
 └── styles/         # Modular tokens, surfaces, and animations CSS
 ```
-
-## Documentation Assets
-
-Visual slots in the Supporting Background / Operations section currently use SVGs in `public/images/operations/` and can be replaced with real project screenshots or field documentation anytime.
 
 ## Contact
 

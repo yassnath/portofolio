@@ -7,13 +7,14 @@ import { useSitePreferences } from "@/components/site-preferences";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
+import { ThemeSwitcher } from "@/components/layout/theme-switcher";
 
 export function Navbar() {
   const headerRef = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeHref, setActiveHref] = useState("#home");
-  const { copy, language, setLanguage } = useSitePreferences();
+  const { copy, language, theme, setLanguage, setTheme } = useSitePreferences();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -101,10 +102,10 @@ export function Navbar() {
                 href={item.href}
                 aria-current={isActive ? "location" : undefined}
                 className={cn(
-                  "focus-ring group relative rounded-lg border px-2.5 py-2 text-sm font-medium transition-all duration-200 hover:-translate-y-px xl:px-3",
+                  "focus-ring group relative rounded-lg border px-2 py-2 text-[0.82rem] font-medium transition-all duration-200 hover:-translate-y-px xl:px-3 xl:text-sm",
                   isActive
                     ? "border-primary/30 bg-primary/12 text-secondary shadow-[0_0_18px_rgba(59,130,246,0.14)]"
-                    : "border-transparent text-slate-300 hover:border-primary/25 hover:bg-primary/10 hover:text-white hover:shadow-[0_4px_18px_rgba(34,211,238,0.12)]",
+                    : "border-transparent text-slate-300 hover:border-primary/25 hover:bg-primary/10 hover:text-slate-50 hover:shadow-[0_4px_18px_rgba(34,211,238,0.12)]",
                 )}
               >
                 <span className="relative z-10">{item.label}</span>
@@ -120,26 +121,30 @@ export function Navbar() {
           })}
         </div>
 
-        <div className="hidden items-center gap-2.5 lg:flex">
+        <div className="hidden items-center gap-2 lg:flex">
+          <ThemeSwitcher theme={theme} language={language} setTheme={setTheme} />
           <LanguageSwitcher
             language={language}
             languageLabel={copy.controls.languageLabel}
             setLanguage={setLanguage}
           />
-          <Button href="#contact" className="min-h-10 px-4 xl:px-5">
+          <Button href="#contact" className="min-h-10 px-3 text-xs xl:px-5 xl:text-sm">
             {copy.controls.contact}
           </Button>
         </div>
 
-        <button
-          className="focus-ring inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-glass-border bg-surface text-slate-100 transition hover:border-secondary/50 lg:hidden"
-          type="button"
-          aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={open}
-          onClick={() => setOpen((value) => !value)}
-        >
-          {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
-        </button>
+        <div className="flex items-center gap-2 lg:hidden">
+          <ThemeSwitcher theme={theme} language={language} setTheme={setTheme} />
+          <button
+            className="focus-ring inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-glass-border bg-surface text-slate-100 transition hover:border-secondary/50"
+            type="button"
+            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={open}
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+          </button>
+        </div>
       </nav>
 
       <div
@@ -161,7 +166,7 @@ export function Navbar() {
                     "focus-ring group flex min-h-11 items-center gap-2.5 rounded-lg border px-3.5 py-2.5 text-sm font-medium transition-all duration-200",
                     isActive
                       ? "border-primary/30 bg-primary/12 text-secondary"
-                      : "border-transparent text-slate-200 hover:translate-x-1 hover:border-primary/25 hover:bg-primary/10 hover:text-white",
+                      : "border-transparent text-slate-200 hover:translate-x-1 hover:border-primary/25 hover:bg-primary/10 hover:text-slate-50",
                   )}
                   onClick={() => setOpen(false)}
                 >

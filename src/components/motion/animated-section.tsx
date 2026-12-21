@@ -22,7 +22,7 @@ export function AnimatedSection({ id, className, delay = 0, children }: Animated
       id={id}
       style={delay ? { transitionDelay: `${Math.round(delay * 1000)}ms` } : undefined}
       className={cn(
-        "scroll-reveal scroll-mt-20 py-7 transition-[opacity,transform] duration-600 ease-out sm:py-9 lg:py-10",
+        "scroll-reveal scroll-mt-20 py-5 transition-[opacity,transform] duration-600 ease-out sm:py-9 lg:py-10",
         visible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0",
         className,
       )}

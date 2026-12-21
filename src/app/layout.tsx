@@ -89,9 +89,22 @@ const personJsonLd = {
   sameAs: [profile.linkedin, profile.github],
 };
 
+const themeInitScript = `(() => {
+  try {
+    const theme = window.localStorage.getItem("portfolio-theme") === "light" ? "light" : "dark";
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+    const lang = window.localStorage.getItem("portfolio-language");
+    if (lang === "in") document.documentElement.lang = "id";
+  } catch {}
+})();`;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-theme="dark" className={inter.variable}>
+    <html lang="en" data-theme="dark" className={inter.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body>
         <a
           href="#main-content"

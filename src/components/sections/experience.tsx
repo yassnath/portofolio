@@ -8,7 +8,7 @@ import { useSitePreferences } from "@/components/site-preferences";
 import { getIconTextTone } from "@/lib/icon-tones";
 import { cn } from "@/lib/utils";
 
-const INITIAL_VISIBLE = 4;
+const INITIAL_VISIBLE = 3;
 
 export function ExperienceSection() {
   const { copy } = useSitePreferences();
@@ -43,7 +43,7 @@ export function ExperienceSection() {
                 <div className="rounded-2xl border border-glass-border bg-surface/65 p-4 transition duration-200 hover:border-primary/45 sm:p-6">
                   <div className="flex flex-col gap-2.5 sm:flex-row sm:items-start sm:justify-between">
                     <div className="min-w-0">
-                      <h3 className="text-lg font-bold text-slate-50 sm:text-xl">{experience.company}</h3>
+                      <h3 className="text-base font-bold text-slate-50 sm:text-xl">{experience.company}</h3>
                       <p className="mt-1 text-sm font-semibold text-secondary">{experience.role}</p>
                     </div>
                     <div className="inline-flex w-fit max-w-full shrink-0 items-center gap-2 rounded-md border border-glass-border bg-background/75 px-2.5 py-1 text-xs font-medium text-slate-300">
@@ -51,7 +51,7 @@ export function ExperienceSection() {
                       <span className="min-w-0 tabular-nums">{experience.period}</span>
                     </div>
                   </div>
-                  <p className="mt-3.5 text-sm leading-relaxed text-muted-copy">{experience.description}</p>
+                  <p className="mobile-justify mt-3 text-sm leading-relaxed text-muted-copy sm:mt-3.5">{experience.description}</p>
                 </div>
               </RevealArticle>
             ))}
@@ -62,7 +62,7 @@ export function ExperienceSection() {
               <button
                 type="button"
                 onClick={() => setExpanded((value) => !value)}
-                className="focus-ring inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-glass-border bg-surface px-4 py-2.5 text-sm font-semibold text-slate-100 transition hover:border-secondary/60 hover:bg-surface-2 hover:text-secondary"
+                className="focus-ring inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-glass-border bg-surface px-4 py-2.5 text-sm font-semibold text-slate-100 transition hover:border-secondary/60 hover:bg-surface-2 hover:text-secondary sm:w-auto"
               >
                 {expanded ? (
                   <>

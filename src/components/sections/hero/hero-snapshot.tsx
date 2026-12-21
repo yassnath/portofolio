@@ -17,8 +17,8 @@ export function HeroSnapshot({ hero }: HeroSnapshotProps) {
       className="motion-fade-up relative w-full lg:justify-self-end"
       style={{ "--delay": "220ms" } as CSSProperties}
     >
-      <div className="rounded-2xl border border-glass-border bg-background/70 p-4 sm:p-5">
-        <div className="mb-4 flex items-center justify-between gap-2 border-b border-glass-border pb-3.5">
+      <div className="rounded-2xl border border-glass-border bg-background/70 p-3.5 sm:p-5">
+        <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2 border-b border-glass-border pb-3 sm:mb-4 sm:pb-3.5">
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold text-slate-50">{hero.panelTitle}</p>
             <p className="truncate text-xs text-muted-copy">{hero.panelSubtitle}</p>
@@ -41,8 +41,8 @@ export function HeroSnapshot({ hero }: HeroSnapshotProps) {
               />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-base font-bold text-slate-50">{profile.name}</p>
-              <p className="mt-1 text-xs leading-5 text-muted-copy sm:text-sm">{hero.profileLine}</p>
+              <p className="text-sm font-bold leading-snug text-slate-50 sm:text-base">{profile.name}</p>
+              <p className="mobile-justify mt-1 text-xs leading-5 text-muted-copy sm:text-sm">{hero.profileLine}</p>
             </div>
           </div>
         </div>
@@ -60,20 +60,20 @@ export function HeroSnapshot({ hero }: HeroSnapshotProps) {
           ))}
         </div>
 
-        <div className="mt-3.5 grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
+        <div className="mt-3 grid grid-cols-2 gap-2 sm:mt-3.5">
           {hero.highlights.map((item, index) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.label}
-                className="flex items-center gap-3 rounded-xl border border-glass-border bg-surface/45 p-3 transition hover:border-secondary/40"
+                className="flex items-start gap-2 rounded-xl border border-glass-border bg-surface/45 p-2 transition hover:border-secondary/40 sm:gap-2.5 sm:p-3"
               >
-                <div className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border", getIconTone(index))}>
-                  <Icon size={18} aria-hidden="true" />
+                <div className={cn("flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border sm:h-9 sm:w-9", getIconTone(index))}>
+                  <Icon size={14} className="sm:h-[18px] sm:w-[18px]" aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold text-slate-100">{item.label}</p>
-                  <p className="mt-0.5 text-xs leading-snug text-muted-copy">{item.value}</p>
+                  <p className="truncate text-[0.7rem] font-semibold text-slate-100 sm:text-sm">{item.label}</p>
+                  <p className="mt-0.5 text-[0.64rem] leading-snug text-muted-copy sm:text-xs">{item.value}</p>
                 </div>
               </div>
             );

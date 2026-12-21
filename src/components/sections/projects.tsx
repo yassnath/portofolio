@@ -147,8 +147,7 @@ export function ProjectsSection() {
                   labels={{
                     challenge: projectsSection.challenge,
                     built: projectsSection.built,
-                    outcome: projectsSection.outcome,
-                    features: projectsSection.features,
+                    architectureLabel: projectsSection.architectureLabel,
                   }}
                 />
               ))}

@@ -45,15 +45,15 @@ export function ContactSection() {
   return (
     <AnimatedSection id="contact">
       <div className="section-shell">
-        <div className="premium-border grid gap-7 overflow-hidden rounded-2xl p-5 sm:gap-8 sm:p-8 lg:grid-cols-[0.9fr_1.1fr] xl:p-10">
+        <div className="premium-border grid gap-6 overflow-hidden rounded-2xl p-4 sm:gap-8 sm:p-8 lg:grid-cols-[0.9fr_1.1fr] xl:p-10">
           <div className="min-w-0">
             <div className="mb-3 inline-flex rounded-md border border-primary/25 bg-primary/10 px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-secondary">
               {contact.eyebrow}
             </div>
-            <h2 className="text-balance text-2xl font-bold leading-tight text-slate-50 sm:text-3xl lg:text-4xl">
+            <h2 className="text-balance text-xl font-bold leading-tight text-slate-50 sm:text-3xl lg:text-4xl">
               {contact.title}
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-muted-copy sm:text-base">
+            <p className="mobile-justify mt-3 text-sm leading-relaxed text-muted-copy sm:mt-4 sm:text-base">
               {contact.description}
             </p>
 
@@ -163,7 +163,7 @@ export function ContactSection() {
               {contact.send}
             </button>
             {submitted ? (
-              <p role="status" className="mt-3 text-xs leading-relaxed text-secondary">
+              <p role="status" className="mobile-justify mt-3 text-xs leading-relaxed text-secondary">
                 {contact.sentHint}
               </p>
             ) : null}

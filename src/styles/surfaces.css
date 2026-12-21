@@ -17,12 +17,20 @@
 
 @media (min-width: 1536px) {
   .section-shell {
-    width: min(1240px, calc(100% - 96px));
+    width: min(1360px, calc(100% - 96px));
   }
 }
 
 .text-balance {
   text-wrap: balance;
+}
+
+@media (max-width: 767px) {
+  .mobile-justify {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+  }
 }
 
 .gradient-text {
